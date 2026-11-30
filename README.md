@@ -27,16 +27,21 @@ Behind each description is a vector of six topic scores: tech, art, food, travel
 - **Classic:** what guests know and how they come across change. What they are looking for (the Query) stays fixed.
 - **Realistic:** each guest has a single embedding. Three fixed "lenses" (matrices, fitted once by ridge regression) turn it into Q, K and V, so all three change every evening, as in a real Transformer layer.
 
-## Two views
+## Three views
 
-- **Ballroom:** guests walk to candlelit tables, sit down and talk. Name tags show who each guest is paying attention to and how much, and gold threads link the selected guest to everyone they have met so far.
-- **Embedding space:** PCA compresses the six topic scores into three axes, fitted on the starting positions and then kept fixed. Each guest is a dot, with a trail showing where they moved after each evening. In Realistic mode the cliques pull together until everyone collapses into one spot. That's **oversmoothing**, a real problem in deep attention models, and the residual is what slows it down.
+Switch between them at any time, even in the middle of an evening:
+
+- **Party:** the 3D ballroom. Guests walk to candlelit tables, sit down and talk. Name tags show who each guest is paying attention to and how much, and gold threads link the selected guest to everyone they have met so far.
+- **Embedding space:** PCA compresses the six topic scores into three axes, fitted on the starting positions and then kept fixed. Each guest is a dot, and gold lines link the couples who are on a date right now.
+- **Side by side** (the default): both at once, moving together.
+
+The dots move after every date, not only at the end of the evening. Each dot shows who that guest would be if the evening ended now: guests they have met count with what they actually share, and guests they haven't met yet don't change them yet. After the last date this is exactly the end-of-evening update, and a trail records where each guest has been. In Realistic mode the cliques pull together until everyone collapses into one spot. That's **oversmoothing**, a real problem in deep attention models, and the residual is what slows it down.
 
 ## Things to try with students
 
 1. Click a guest and step through one evening with **Next date**. Watch their scorecard fill in.
 2. Compare the two numbers at one table, such as Maya → Ben and Ben → Maya. Attention is not symmetric, because Query and Key are different.
-3. Switch to **Realistic** mode and **Embedding space**, then press **Play evening** a few times. Watch the "How alike the guests are" meter climb.
+3. Switch to **Realistic** mode with the **Side by side** view, then press **Play evening** a few times. Watch each guest's dot drift as they sit down with someone, and the "How alike the guests are" meter climb.
 4. Drag the Focus slider and see how the attention weights sharpen or flatten.
 
 ## Simplifications
